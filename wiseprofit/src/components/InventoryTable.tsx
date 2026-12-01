@@ -351,12 +351,10 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
                     </td>
 
                     {/* {t('table.package')} & ISI */}
-                    <td className="py-4 px-3 text-center align-middle font-mono">
-                      <div className="font-semibold text-slate-200 text-xs">
-                        {item.jumlahBarangWadah} <span className="text-slate-400 text-[11px]">{item.satuanUnit || 'pcs'}</span>
-                      </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">
-                        {t('table.perOne')} {item.satuanWadah || t('table.containerFallback')}
+                    <td className="py-4 px-3 text-center align-middle font-mono whitespace-nowrap">
+                      <div className="inline-flex items-baseline justify-center gap-1.5 whitespace-nowrap">
+                        <span className="font-bold text-slate-100 text-xs tabular-nums">{formatAngka(item.jumlahBarangWadah, 2)} {item.satuanUnit || 'pcs'}</span>
+                        <span className="text-[11px] text-slate-400">{t('table.perOne')} {item.satuanWadah || t('table.containerFallback')}</span>
                       </div>
                     </td>
 
@@ -368,23 +366,24 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
                       </div>
                     </td>
 
-                    {/* PENJUALAN / TERJUAL (STEPPER & PROGRESS BAR) */}
-                    <td className="py-4 px-3 text-center align-middle bg-slate-950/40 border-l border-r border-slate-800/80">
-                      <div className="flex flex-col items-center gap-1.5 max-w-[150px] mx-auto">
-                        <div className="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 p-1 rounded-xl shadow-xs">
+                    {/* PENJUALAN / TERJUAL — compact single-line stepper */}
+                    <td className="py-3 px-2 text-center align-middle bg-slate-950/25 border-l border-r border-slate-800/70">
+                      <div className="flex flex-col items-center gap-1.5 min-w-[132px]">
+                        <div className="inline-flex items-center justify-center gap-1.5 w-full">
                           <button
+                            type="button"
                             onClick={() => onUpdateSoldQty(item.id, -1)}
-                            disabled={item.jumlahBarangDijualSatuan <= 0}
+                            disabled={jumlahTerjualAman <= 0}
                             title={t('table.decreaseSold')}
-                            aria-label={`Kurangi penjualan ${item.namaBarang}`} className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                            aria-label={`Kurangi penjualan ${item.namaBarang}`}
+                            className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800/90 text-slate-200 hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                           >
-                            <Minus className="w-3 h-3" />
+                            <Minus className="w-3.5 h-3.5" />
                           </button>
-
                           <input
                             type="number"
                             min="0"
-                            max={item.jumlahBarangWadah}
+                            max={jumlahUnitAman}
                             value={jumlahTerjualAman}
                             step="any"
                             inputMode="decimal"
@@ -394,40 +393,39 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
                               const val = Number.isFinite(parsed) ? Math.min(jumlahUnitAman, Math.max(0, parsed)) : 0;
                               onSetSoldQty(item.id, val);
                             }}
-                            className="w-14 text-center font-mono font-bold text-sm bg-slate-950 text-white border border-slate-700/70 rounded-md py-1 focus:outline-none focus:border-emerald-500"
+                            className="h-8 w-12 min-w-0 rounded-lg border border-slate-700 bg-slate-900 text-center font-mono text-sm font-bold tabular-nums text-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                             title={t('table.typeSold')}
                           />
-
                           <button
+                            type="button"
                             onClick={() => onUpdateSoldQty(item.id, 1)}
-                            disabled={item.jumlahBarangDijualSatuan >= item.jumlahBarangWadah}
+                            disabled={jumlahTerjualAman >= jumlahUnitAman}
                             title={t('table.increaseSold')}
-                            aria-label={`Tambah penjualan ${item.namaBarang}`} className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                            aria-label={`Tambah penjualan ${item.namaBarang}`}
+                            className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800/90 text-slate-200 hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                           >
-                            <Plus className="w-3 h-3" />
+                            <Plus className="w-3.5 h-3.5" />
                           </button>
-
                           <button
+                            type="button"
                             onClick={() => handleOpenQuickSoldModal(item)}
                             title={t('table.setSold')}
                             aria-label={t('table.setSold')}
-                            className="ml-0.5 w-7 h-7 inline-flex items-center justify-center text-slate-300 bg-slate-800 hover:bg-slate-700 rounded-lg cursor-pointer transition-colors"
+                            className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"
                           >
-                            <Settings className="w-3 h-3" aria-hidden="true" />
+                            <Settings className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
                         </div>
-
-                        {/* Progress Bar of Stock Depletion */}
-                        <div className="w-full space-y-1">
-                          <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                        <div className="w-full max-w-[132px] space-y-1">
+                          <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
                             <div
-                              className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300"
+                              className="h-full rounded-full bg-emerald-500 transition-[width] duration-300"
                               style={{ width: `${soldPercent}%` }}
                             />
                           </div>
-                          <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                          <div className="flex items-center justify-between gap-2 text-[10px] leading-tight text-slate-400 tabular-nums">
                             <span>{soldPercent}% {t('table.soldPercent')}</span>
-                            <span>{t('table.remaining')} <strong className="text-slate-200">{sisaUnit}</strong></span>
+                            <span>{t('table.remaining')} <strong className="text-slate-200">{formatAngka(sisaUnit, 2)}</strong></span>
                           </div>
                         </div>
                       </div>

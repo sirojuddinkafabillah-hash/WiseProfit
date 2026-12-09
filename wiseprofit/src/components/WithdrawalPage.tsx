@@ -54,7 +54,6 @@ export const WithdrawalPage: React.FC<WithdrawalPageProps> = ({
     if (!Number.isSafeInteger(nominal) || nominal <= 0) return isId ? 'Nominal harus berupa angka bulat lebih besar dari Rp0.' : 'Amount must be a positive whole number.';
     if (nominal > availableBalance) return isId ? 'Saldo kas tidak mencukupi untuk penarikan ini.' : 'Insufficient cash balance for this withdrawal.';
     if (!tanggal) return isId ? 'Pilih tanggal penarikan.' : 'Select a withdrawal date.';
-    if (!catatan.trim()) return isId ? 'Isi catatan atau tujuan penarikan.' : 'Enter a note or withdrawal purpose.';
     if (catatan.trim().length > 500) return isId ? 'Catatan maksimal 500 karakter.' : 'Notes must be 500 characters or fewer.';
     return '';
   }, [nominalInput, nominal, availableBalance, tanggal, catatan]);
@@ -150,7 +149,7 @@ export const WithdrawalPage: React.FC<WithdrawalPageProps> = ({
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="withdrawal-note" className="block text-sm font-semibold text-slate-200">{isId ? 'Catatan / tujuan penarikan' : 'Withdrawal note / purpose'}</label>
+            <label htmlFor="withdrawal-note" className="block text-sm font-semibold text-slate-200">{isId ? 'Catatan / tujuan penarikan (opsional)' : 'Withdrawal note / purpose (optional)'}</label>
             <textarea id="withdrawal-note" rows={3} maxLength={500} value={catatan}
               onChange={(event) => { setCatatan(event.target.value); setError(''); setSuccess(''); }}
               placeholder={isId ? 'Contoh: kebutuhan pribadi, biaya operasional, atau pengambilan pemilik' : 'Example: personal needs, operating costs, or owner withdrawal'}
@@ -161,7 +160,7 @@ export const WithdrawalPage: React.FC<WithdrawalPageProps> = ({
           <label className="flex items-start gap-3 p-3 rounded-xl border border-slate-700 bg-slate-950/60 cursor-pointer">
             <input type="checkbox" checked={confirmed} onChange={(event) => { setConfirmed(event.target.checked); setError(''); }}
               className="mt-1 accent-emerald-400" />
-            <span className="text-sm text-slate-300">{isId ? 'Saya telah memeriksa nominal, tanggal, dan catatan. Saya memahami bahwa penarikan akan mengurangi saldo kas usaha.' : 'I have checked the amount, date, and note. I understand this withdrawal will reduce business cash.'}</span>
+            <span className="text-sm text-slate-300">{isId ? 'Saya telah memeriksa nominal dan tanggal. Saya memahami bahwa penarikan akan mengurangi saldo kas usaha.' : 'I have checked the amount, date, and note. I understand this withdrawal will reduce business cash.'}</span>
           </label>
 
           {error && <div role="alert" className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-950/30 p-3 text-sm text-rose-200"><CircleAlert className="w-4 h-4 shrink-0 mt-0.5" />{error}</div>}

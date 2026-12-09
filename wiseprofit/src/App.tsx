@@ -485,7 +485,14 @@ export default function App() {
       setNotification(language === 'id' ? `Saldo kas tidak cukup. Saldo tersedia ${cashSummary.saldoKasSaatIni.toLocaleString('id-ID')} rupiah.` : `Insufficient cash balance. Available balance: IDR ${cashSummary.saldoKasSaatIni.toLocaleString('id-ID')}.`);
       return false;
     }
-    if (!tanggal || !/^\\d{4}-\\d{2}-\\d{2}$/.test(tanggal)) {
+    const dateParts = tanggal.split('-').map(Number);
+    const validDate = dateParts.length === 3
+      && dateParts.every(Number.isInteger)
+      && dateParts[0] >= 1000
+      && dateParts[1] >= 1 && dateParts[1] <= 12
+      && dateParts[2] >= 1 && dateParts[2] <= 31
+      && new Date(Date.UTC(dateParts[0], dateParts[1] - 1, dateParts[2])).toISOString().slice(0, 10) === tanggal;
+    if (!validDate) {
       setNotification(language === 'id' ? 'Tanggal penarikan tidak valid.' : 'Invalid withdrawal date.');
       return false;
     }

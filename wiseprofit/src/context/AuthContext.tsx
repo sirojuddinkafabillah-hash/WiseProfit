@@ -31,7 +31,7 @@ interface AuthContextType {
   isOnline: boolean;
   tokenServiceStatus: TokenServiceStatus;
   checkConnection: () => Promise<boolean>;
-  signInWithGoogle: () => Promise<AppUser>;
+  signInWithGoogle: () => Promise<void>;
   signInWithEmail: (email: string, pass: string) => Promise<AppUser>;
   signUpWithEmail: (email: string, pass: string) => Promise<AppUser>;
   resetPassword: (email: string) => Promise<void>;
@@ -117,16 +117,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const signInWithGoogle = async (): Promise<AppUser> => {
+  const signInWithGoogle = async (): Promise<void> => {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: window.location.origin },
+      options: { redirectTo: `${window.location.origin}/` },
     });
     if (error) throw authMessage(error);
-    const current = mapUser((await supabase.auth.getUser()).data.user);
-    if (current) return current;
-    if (data.url) window.location.assign(data.url);
-    throw new Error('Mengarahkan ke halaman login Google…');
+    if (!data.url) throw new Error('Supabase tidak memberikan alamat pengalihan Google. Periksa konfigurasi provider Google.');
+    // OAuth must navigate to the provider first; the authenticated session is restored
+    // by onAuthStateChange after Supabase redirects back to this site.
+    window.location.assign(data.url);
   };
 
   const signInWithEmail = async (email: string, pass: string): Promise<AppUser> => {

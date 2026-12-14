@@ -103,14 +103,15 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
       await signInWithGoogle();
     } catch (error: any) {
       const message = String(error?.message || '');
-      if (/mengarahkan ke halaman login google/i.test(message)) return;
       if (/provider.*not enabled|unsupported provider/i.test(message)) {
         setErrorMsg('Login Google belum diaktifkan di pengaturan autentikasi Supabase.');
-      } else if (/redirect_uri|redirect url|callback/i.test(message)) {
+      } else if (/redirect_uri|redirect url|callback|pengalihan/i.test(message)) {
         setErrorMsg('Alamat pengalihan Google belum sesuai. Periksa konfigurasi URL di Supabase dan Google Cloud.');
       } else {
         setErrorMsg(message || 'Login dengan Google belum berhasil. Silakan coba lagi.');
       }
+    } finally {
+      // Do not leave the button stuck if the OAuth redirect is blocked or rejected.
       setIsLoading(false);
     }
   };

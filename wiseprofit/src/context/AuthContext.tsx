@@ -117,10 +117,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const AUTH_REDIRECT_URL = 'https://wiseprofit.vercel.app/';
+
   const signInWithGoogle = async (): Promise<void> => {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: `${window.location.origin}/` },
+      options: { redirectTo: AUTH_REDIRECT_URL },
     });
     if (error) throw authMessage(error);
     if (!data.url) throw new Error('Supabase tidak memberikan alamat pengalihan Google. Periksa konfigurasi provider Google.');
@@ -155,7 +157,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const resetPassword = async (email: string): Promise<void> => {
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail) throw new Error('Masukkan alamat email terlebih dahulu.');
-    const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, { redirectTo: `${window.location.origin}/` });
+    const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, { redirectTo: AUTH_REDIRECT_URL });
     if (error) throw authMessage(error);
   };
 

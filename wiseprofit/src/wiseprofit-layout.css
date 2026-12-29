@@ -103,3 +103,30 @@
     white-space: normal;
   }
 }
+
+
+/* Compact account drawer: keep the essentials visible and remove the old
+   one-third-screen sizing. Advanced granular styling controls are hidden
+   from the account panel to keep profile actions focused and easy to scan. */
+.cirrel-profile-drawer {
+  width: min(420px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  border-right: 1px solid rgba(148,163,184,.18);
+  box-shadow: 18px 0 55px rgba(0,0,0,.28);
+}
+.cirrel-profile-drawer-head {
+  min-height: 68px;
+  border-bottom: 1px solid rgba(148,163,184,.16);
+}
+.cirrel-profile-drawer-body {
+  padding: 16px !important;
+  overscroll-behavior: contain;
+}
+.cirrel-profile-page { gap: 12px !important; }
+.cirrel-profile-page .wp-profile-hero { padding: 14px !important; }
+.cirrel-profile-page .wp-profile-advanced-settings { display: none !important; }
+.cirrel-profile-page .wp-profile-card { padding: 14px !important; }
+@media (max-width: 640px) {
+  .cirrel-profile-drawer { width: min(420px, calc(100vw - 16px)) !important; max-width: calc(100vw - 16px) !important; }
+  .cirrel-profile-drawer-body { padding: 12px !important; }
+}

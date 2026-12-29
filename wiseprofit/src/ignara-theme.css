@@ -1681,3 +1681,107 @@ button, input, select, textarea { font-family: var(--font); }
   cursor: not-allowed !important;
   filter: grayscale(.25);
 }
+
+
+/* Login screen: align the authentication surface with the WiseProfit dashboard.
+   Keep the existing auth flow and controls unchanged; presentation only. */
+.wp-auth-dashboard-v2 {
+  padding: 20px !important;
+  background: rgba(22, 24, 27, .94) !important;
+  backdrop-filter: blur(14px) saturate(115%) !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-card {
+  width: min(100%, 470px) !important;
+  max-width: 470px !important;
+  color: #f5f6f7 !important;
+  background: #2d3034 !important;
+  border: 1px solid #555b62 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 26px 80px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-header {
+  padding: 27px 30px 0 !important;
+  background: #2d3034 !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-brand { justify-content: flex-start !important; }
+.wp-auth-dashboard-v2 .wp-auth-brand-icon {
+  width: 44px !important; height: 44px !important; border-radius: 14px !important;
+  background: linear-gradient(135deg,#ff8248,#ef4937) !important;
+  box-shadow: 0 6px 16px rgba(255,98,61,.22) !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-brand-name { color: #f7f8fa !important; font-size: 20px !important; }
+.wp-auth-dashboard-v2 .wp-auth-brand-subtitle {
+  color: #aeb5bd !important; letter-spacing: .13em !important; text-transform: uppercase;
+}
+.wp-auth-dashboard-v2 .wp-auth-body {
+  padding: 25px 30px 29px !important;
+  color: #f4f5f6 !important;
+  background: #2d3034 !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body > div:first-child { margin-bottom: 20px !important; }
+.wp-auth-dashboard-v2 .wp-auth-body > div:first-child > p:first-child {
+  color: #ff8052 !important; letter-spacing: .12em !important; font-size: 10px !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body h3 {
+  color: #f7f8fa !important; font-size: 26px !important; letter-spacing: -.035em !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body > div:first-child > p:last-child {
+  color: #b7bdc4 !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body label { color: #e4e7ea !important; }
+.wp-auth-dashboard-v2 .wp-auth-body input {
+  min-height: 47px !important; color: #f5f6f7 !important;
+  background: #24272a !important; border: 1px solid #555b62 !important;
+  border-radius: 11px !important; box-shadow: none !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body input::placeholder { color: #8e969f !important; }
+.wp-auth-dashboard-v2 .wp-auth-body input:focus {
+  background: #25282b !important; border-color: #ff7048 !important;
+  box-shadow: 0 0 0 3px rgba(255,112,72,.15) !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body button[type="button"]:not([aria-label]) {
+  color: #ff956f !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body button[type="button"]:not([aria-label]):hover {
+  color: #ffb093 !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body button:focus-visible {
+  outline: 2px solid #ff8052 !important; outline-offset: 3px !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body button[type="button"][aria-label] { color: #aeb5bd !important; }
+.wp-auth-dashboard-v2 .wp-auth-body button[type="button"][aria-label]:hover { color: #ffffff !important; }
+.wp-auth-dashboard-v2 .wp-auth-body button:has(svg[viewBox="0 0 48 48"]) {
+  color: #f0f2f4 !important; background: #24272a !important;
+  border: 1px solid #555b62 !important; border-radius: 11px !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body button:has(svg[viewBox="0 0 48 48"]):hover {
+  background: #383c41 !important; border-color: #737b84 !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body button[type="submit"] {
+  min-height: 49px !important; color: #21120d !important;
+  background: linear-gradient(110deg,#ff8248 0%,#ff623d 58%,#ef4937 100%) !important;
+  border: 1px solid #ff966f !important; border-radius: 11px !important;
+  box-shadow: 0 8px 20px rgba(255,98,61,.2) !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body button[type="submit"]:hover {
+  filter: brightness(1.06); transform: translateY(-1px);
+}
+.wp-auth-dashboard-v2 .wp-auth-body > div:last-of-type {
+  border-color: #4b5056 !important; color: #b9c0c7 !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body > p:last-child { color: #929aa3 !important; }
+.wp-auth-dashboard-v2 .wp-auth-body [role="alert"] {
+  color: #ffd6d1 !important; background: rgba(239,68,68,.12) !important;
+  border-color: rgba(248,113,113,.38) !important;
+}
+.wp-auth-dashboard-v2 .wp-auth-body [role="status"] {
+  color: #c9f7e8 !important; background: rgba(16,185,129,.11) !important;
+  border-color: rgba(52,211,153,.32) !important;
+}
+@media (max-width: 480px) {
+  .wp-auth-dashboard-v2 { padding: 14px !important; align-items: center !important; }
+  .wp-auth-dashboard-v2 .wp-auth-card { border-radius: 18px !important; }
+  .wp-auth-dashboard-v2 .wp-auth-header { padding: 22px 22px 0 !important; }
+  .wp-auth-dashboard-v2 .wp-auth-body { padding: 22px 22px 24px !important; }
+  .wp-auth-dashboard-v2 .wp-auth-body h3 { font-size: 23px !important; }
+}

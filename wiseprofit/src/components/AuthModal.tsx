@@ -124,20 +124,20 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
   };
 
   return (
-    <div className="wp-auth-overlay fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in">
-      <div className="wp-auth-card relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden text-slate-900 animate-in zoom-in-95 duration-150">
+    <div className="wp-auth-overlay wp-auth-dashboard-v2 fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in">
+      <div className="wp-auth-card relative w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden text-slate-100 animate-in zoom-in-95 duration-150">
         <section className="wp-auth-header relative">
           <div className="wp-auth-brand flex items-center gap-3">
             <div className="wp-auth-brand-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl" aria-label="Logo WiseProfit">
               <svg viewBox="0 0 48 48" className="h-10 w-10" role="img" aria-hidden="true">
                 <defs>
                   <linearGradient id="wp-logo-blue" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#3978ff" />
-                    <stop offset="100%" stopColor="#1745bd" />
+                    <stop offset="0%" stopColor="#ff8248" />
+                    <stop offset="100%" stopColor="#ef4937" />
                   </linearGradient>
                   <linearGradient id="wp-logo-light" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#ffffff" />
-                    <stop offset="100%" stopColor="#dce8ff" />
+                    <stop offset="100%" stopColor="#ffe2d5" />
                   </linearGradient>
                 </defs>
                 <path d="M24 3.5 42 13.2v21.6L24 45 6 34.8V13.2Z" fill="url(#wp-logo-blue)" />
